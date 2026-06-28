@@ -6,6 +6,8 @@ import ProductCard from '../components/ProductCard';
 import { products } from '../data/products';
 import './Home.css';
 
+const MotionLink = motion(Link);
+
 /* ──────────────────────────────────────────────────
    HERO SLIDES DATA
 ────────────────────────────────────────────────── */
@@ -298,25 +300,28 @@ const Home = () => {
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
           >
-            {categories.map((cat, i) => (
-              <motion.a
-                key={i}
-                href={cat.link}
-                className="category-card"
-                variants={cardVariants}
-                whileHover={{ y: -8, scale: 1.03 }}
-                transition={{ type: 'spring', stiffness: 300 }}
-              >
-                <div className="category-img-wrapper">
-                  <img src={cat.img} alt={cat.name} className="category-img" />
-                  <div className="category-overlay" />
-                </div>
-                <div className="category-info">
-                  <span className="category-tag">{cat.tag}</span>
-                  <h3 className="category-name">{cat.name}</h3>
-                </div>
-              </motion.a>
-            ))}
+            {categories.map((cat, i) => {
+              const isTouch = typeof window !== 'undefined' && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+              return (
+                <MotionLink
+                  key={i}
+                  to={cat.link}
+                  className="category-card"
+                  variants={cardVariants}
+                  whileHover={isTouch ? {} : { y: -8, scale: 1.03 }}
+                  transition={{ type: 'spring', stiffness: 300 }}
+                >
+                  <div className="category-img-wrapper">
+                    <img src={cat.img} alt={cat.name} className="category-img" />
+                    <div className="category-overlay" />
+                  </div>
+                  <div className="category-info">
+                    <span className="category-tag">{cat.tag}</span>
+                    <h3 className="category-name">{cat.name}</h3>
+                  </div>
+                </MotionLink>
+              );
+            })}
           </motion.div>
         </div>
       </section>
