@@ -1,4 +1,4 @@
-# SoleVerse 👟 — Premium 3D Shoe Store
+#👟 — Premium 3D Shoe Store
 
 A premium eCommerce shoe store built with **React + Vite** featuring stunning 3D effects, dark/light mode, and a complete shopping experience.
 
@@ -7,8 +7,6 @@ A premium eCommerce shoe store built with **React + Vite** featuring stunning 3D
 ## 🚀 Live Demo
 [View Live Site](https://soleverse.vercel.app) <!-- Update with your live URL -->
 
-## 📁 GitHub Repository
-[github.com/yourusername/soleverse](https://github.com/yourusername/soleverse) <!-- Update with your repo -->
 
 ---
 
