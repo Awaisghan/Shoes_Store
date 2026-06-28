@@ -1,11 +1,11 @@
-#👟 — Premium 3D Shoe Store
+# 👟 — Premium 3D Shoe Store
 
 A premium eCommerce shoe store built with **React + Vite** featuring stunning 3D effects, dark/light mode, and a complete shopping experience.
 
 ---
 
-## 🚀 Live Demo
-[View Live Site](https://soleverse.vercel.app) <!-- Update with your live URL -->
+##  Live Demo
+[View Live Site](https://shoes-store-beryl.vercel.app/) <!-- Update with your live URL -->
 
 
 ---
