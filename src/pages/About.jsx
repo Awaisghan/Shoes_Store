@@ -102,12 +102,12 @@ const About = () => {
           >
             <div className="mission-img-stack">
               <img
-                src="src/assets/compressed/NIKEAIRMAXISHOD.jpg"
+                src="/src/assets/compressed/NIKEAIRMAXISHOD.jpg"
                 alt="Our mission"
                 className="mission-img mission-img-main"
               />
               <img
-                src="src/assets/compressed/NIKEFREEMETCON7.jpg"
+                src="/src/assets/compressed/NIKEFREEMETCON7.jpg"
                 alt="Our mission 2"
                 className="mission-img mission-img-secondary"
               />

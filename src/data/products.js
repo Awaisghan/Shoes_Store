@@ -99,7 +99,7 @@ export const products = [
     sizes: [8, 9, 10, 11, 12],
     rating: 4.9,
     reviews: 421,
-    image: "src/assets/compressed/AIRDTMAX96LOW.jpg",
+    image: "/src/assets/compressed/AIRDTMAX96LOW.jpg",
     images: [
       "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=700&q=90",
       "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=700&q=90",
@@ -122,7 +122,7 @@ export const products = [
     sizes: [6, 7, 8, 9, 10, 11],
     rating: 4.4,
     reviews: 98,
-    image: "src/assets/compressed/NIKENEXTTOUR3NRGU26.jpg",
+    image: "/src/assets/compressed/NIKENEXTTOUR3NRGU26.jpg",
     images: [
       "https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?w=700&q=90",
     ],
@@ -144,7 +144,7 @@ export const products = [
     sizes: [7, 8, 9, 10, 11, 12],
     rating: 4.8,
     reviews: 267,
-    image: "src/assets/compressed/AIRJORDAN4RETRO.jpg",
+    image: "/src/assets/compressed/AIRJORDAN4RETRO.jpg",
     images: [
       "https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=700&q=90",
     ],
@@ -166,7 +166,7 @@ export const products = [
     sizes: [5, 6, 7, 8, 9, 10, 11, 12],
     rating: 4.5,
     reviews: 340,
-    image: "src/assets/compressed/JORDAN1MIDTD.jpg",
+    image: "/src/assets/compressed/JORDAN1MIDTD.jpg",
     images: [
       "https://images.unsplash.com/photo-1556906781-9a412961a28c?w=700&q=90",
     ],
@@ -188,7 +188,7 @@ export const products = [
     sizes: [7, 8, 9, 10, 11],
     rating: 4.7,
     reviews: 183,
-    image: "src/assets/compressed/JORDANSIXTYPLUSLOW.jpg",
+    image: "/src/assets/compressed/JORDANSIXTYPLUSLOW.jpg",
     images: [
       "https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=700&q=90",
     ],
@@ -210,7 +210,7 @@ export const products = [
     sizes: [6, 7, 8, 9, 10, 11, 12, 13],
     rating: 4.6,
     reviews: 220,
-    image: "src/assets/compressed/JORDANSONOFMARSLOW.jpg",
+    image: "/src/assets/compressed/JORDANSONOFMARSLOW.jpg",
     images: [
       "https://images.unsplash.com/photo-1605408499391-6368c628ef42?w=700&q=90",
     ],
@@ -232,7 +232,7 @@ export const products = [
     sizes: [7, 8, 9, 10, 11, 12],
     rating: 4.7,
     reviews: 145,
-    image: "src/assets/compressed/JORDANTRUNNERO_S.jpg",
+    image: "/src/assets/compressed/JORDANTRUNNERO_S.jpg",
     images: [
       "https://images.unsplash.com/photo-1584735175315-9d5df23860e6?w=700&q=90",
     ],
@@ -254,7 +254,7 @@ export const products = [
     sizes: [7, 8, 9, 10, 11, 12],
     rating: 4.9,
     reviews: 88,
-    image: "src/assets/compressed/NIKEAIRMAXISHOD.jpg",
+    image: "/src/assets/compressed/NIKEAIRMAXISHOD.jpg",
     images: [
       "https://images.unsplash.com/photo-1549298916-f52d724204b4?w=700&q=90",
       "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&q=90",
