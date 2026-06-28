@@ -1,0 +1,513 @@
+.shop-page { padding-top: 80px; min-height: 100vh; }
+
+/* Header */
+.shop-header {
+  background: var(--gradient-hero);
+  padding: 3rem 0 2rem;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.shop-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  color: var(--text-primary);
+  margin: 0.5rem 0;
+}
+
+.shop-subtitle { color: var(--text-secondary); font-size: 1rem; }
+
+/* Layout */
+.shop-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2rem;
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+  align-items: start;
+}
+
+/* Sidebar */
+.filter-sidebar {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  padding: 1.5rem;
+  position: sticky;
+  top: 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filter-header h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.clear-filters-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #EF4444;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  background: rgba(239,68,68,0.1);
+  transition: all 0.2s;
+}
+
+.clear-filters-btn:hover { background: rgba(239,68,68,0.2); }
+
+.filter-group { display: flex; flex-direction: column; gap: 0.75rem; }
+
+.filter-group-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter-chip {
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  border: 1.5px solid var(--border-color);
+  color: var(--text-secondary);
+  background: transparent;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.filter-chip:hover { border-color: var(--accent); color: var(--accent); }
+.filter-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+
+/* Toolbar */
+.shop-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 0.875rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.toolbar-left, .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Search */
+.toolbar-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon-inside {
+  position: absolute;
+  left: 10px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.toolbar-search-input {
+  padding: 0.6rem 0.75rem 0.6rem 2.25rem;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  outline: none;
+  width: 220px;
+  transition: all 0.3s;
+}
+
+.toolbar-search-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+.toolbar-search-input::placeholder { color: var(--text-muted); }
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  color: var(--text-muted);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: all 0.2s;
+}
+
+.search-clear:hover { color: var(--text-primary); background: var(--border-color); }
+
+/* Filter Toggle (mobile) */
+.filter-toggle-btn {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-primary);
+  position: relative;
+  transition: all 0.2s;
+}
+
+.filter-toggle-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+.filter-active-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.results-count { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
+
+/* Sort */
+.sort-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sort-select {
+  padding: 0.55rem 2rem 0.55rem 0.85rem;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  outline: none;
+  cursor: pointer;
+  appearance: none;
+  transition: border-color 0.2s;
+}
+
+.sort-select:focus { border-color: var(--accent); }
+
+.sort-icon {
+  position: absolute;
+  right: 8px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+/* View Mode */
+.view-mode-btns {
+  display: flex;
+  gap: 0.25rem;
+  background: var(--bg-primary);
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.view-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.view-btn.active { background: var(--accent); color: #fff; }
+.view-btn:hover:not(.active) { color: var(--accent); }
+
+/* Active Filters */
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.active-filter-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  background: var(--accent-light);
+  border: 1px solid var(--accent-glow);
+  border-radius: 50px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.active-filter-tag button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255,107,0,0.2);
+  color: var(--accent);
+  transition: all 0.2s;
+}
+
+.active-filter-tag button:hover { background: var(--accent); color: #fff; }
+
+/* No Results */
+.no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  gap: 1rem;
+  text-align: center;
+}
+
+.no-results-icon { font-size: 3rem; }
+.no-results h3 { font-size: 1.3rem; font-weight: 700; }
+.no-results p { color: var(--text-muted); }
+
+/* ─────────────────────────────────────────
+   MOBILE FILTER OVERLAY (backdrop)
+───────────────────────────────────────── */
+.filter-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 998;
+  backdrop-filter: blur(4px);
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE — Full Device Coverage
+   1440+ Ultra-wide
+   1280  Large Laptop
+   1023  Tablet Landscape
+   768   Tablet Portrait / iPad
+   640   Large Phone
+   480   Standard Phone
+   375   Mini Phone
+───────────────────────────────────────── */
+
+/* ── Ultra-wide (1440px+) ── */
+@media (min-width: 1440px) {
+  .shop-layout { grid-template-columns: 300px 1fr; gap: 2.5rem; }
+  .filter-sidebar { top: 100px; }
+  .shop-title { font-size: 3.2rem; }
+}
+
+/* ── Large Laptop (1280px) ── */
+@media (max-width: 1280px) {
+  .shop-layout { grid-template-columns: 240px 1fr; gap: 1.5rem; }
+}
+
+/* ── Tablet Landscape & below (1023px) ── */
+@media (max-width: 1023px) {
+  /* Layout: single column, sidebar becomes full-height drawer */
+  .shop-layout { grid-template-columns: 1fr; gap: 0; }
+
+  /* Filter Sidebar → slide-in drawer from left */
+  .filter-sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 300px;
+    max-width: 85vw;
+    z-index: 999;
+    border-radius: 0 24px 24px 0;
+    overflow-y: auto;
+    padding-top: 5rem;
+    padding-bottom: 2rem;
+    box-shadow: 12px 0 50px rgba(0,0,0,0.3);
+    background: var(--bg-card, rgba(30, 38, 54, 0.98));
+    backdrop-filter: blur(20px);
+  }
+
+  /* Filter overlay backdrop (shown via JS class) */
+  .filter-overlay { display: block; }
+
+  /* Show filter toggle button in toolbar */
+  .filter-toggle-btn { display: flex; }
+
+  /* Toolbar adjustments */
+  .shop-toolbar { flex-wrap: wrap; gap: 0.6rem; padding: 0.75rem 1rem; }
+  .toolbar-left { flex: 1; min-width: 0; }
+  .toolbar-right { flex-wrap: wrap; gap: 0.5rem; }
+
+  /* Search full width in toolbar */
+  .toolbar-search { flex: 1; min-width: 0; }
+  .toolbar-search-input { width: 100%; }
+
+  /* Layout padding */
+  .shop-layout { padding-top: 1.5rem; padding-bottom: 3rem; }
+}
+
+/* ── Tablet Portrait / iPad (768px) ── */
+@media (max-width: 768px) {
+  .shop-page { padding-top: 70px; }
+
+  /* Header */
+  .shop-header { padding: 2rem 0 1.25rem; }
+  .shop-title { font-size: clamp(1.6rem, 5vw, 2.4rem); }
+  .shop-subtitle { font-size: 0.9rem; }
+
+  /* Layout */
+  .shop-layout { padding-top: 1.25rem; padding-bottom: 2.5rem; }
+
+  /* Toolbar */
+  .shop-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 0.85rem;
+    border-radius: 14px;
+  }
+  .toolbar-left { width: 100%; gap: 0.5rem; }
+  .toolbar-right { width: 100%; justify-content: space-between; }
+
+  /* Search takes full row width */
+  .toolbar-search { flex: 1; }
+  .toolbar-search-input { width: 100%; font-size: 0.82rem; }
+
+  /* Filter toggle btn */
+  .filter-toggle-btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+
+  /* Sort */
+  .sort-select { font-size: 0.82rem; padding: 0.45rem 1.75rem 0.45rem 0.75rem; }
+
+  /* Results count */
+  .results-count { font-size: 0.78rem; }
+
+  /* Active filter tags */
+  .active-filters { gap: 0.35rem; margin-bottom: 1rem; }
+  .active-filter-tag { font-size: 0.72rem; padding: 0.25rem 0.6rem; }
+
+  /* Products grid */
+  .products-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.85rem; }
+}
+
+/* ── Large Phone (640px) ── */
+@media (max-width: 640px) {
+  .shop-page { padding-top: 65px; }
+  .shop-header { padding: 1.5rem 0 1rem; }
+  .shop-title { font-size: 1.8rem; }
+
+  /* Toolbar compact */
+  .shop-toolbar { padding: 0.75rem; gap: 0.5rem; }
+  .toolbar-right { justify-content: space-between; }
+
+  /* Hide view mode on small screens */
+  .view-mode-btns { display: none; }
+  .results-count { font-size: 0.75rem; }
+
+  /* Products */
+  .products-grid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  /* No results */
+  .no-results { padding: 3rem 1rem; }
+  .no-results h3 { font-size: 1.1rem; }
+
+  /* Sidebar drawer narrower */
+  .filter-sidebar { width: 270px; }
+}
+
+/* ── Standard Phone (480px) ── */
+@media (max-width: 480px) {
+  .shop-page { padding-top: 60px; }
+
+  /* Header */
+  .shop-header { padding: 1.25rem 0 0.875rem; }
+  .shop-title { font-size: 1.5rem; }
+  .shop-subtitle { font-size: 0.82rem; }
+
+  /* Layout */
+  .shop-layout { padding-top: 1rem; padding-bottom: 2rem; gap: 0; }
+
+  /* Toolbar */
+  .shop-toolbar {
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    gap: 0.4rem;
+  }
+  .toolbar-search-input { font-size: 0.8rem; padding: 0.5rem 0.65rem 0.5rem 2rem; }
+  .filter-toggle-btn { padding: 0.45rem 0.75rem; font-size: 0.78rem; }
+
+  /* Sort */
+  .sort-select { font-size: 0.78rem; padding: 0.4rem 1.5rem 0.4rem 0.65rem; }
+  .sort-icon { right: 5px; }
+
+  /* Products */
+  .products-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  .flip-card { height: 310px; }
+
+  /* Active filters */
+  .active-filters { gap: 0.3rem; margin-bottom: 0.75rem; }
+  .active-filter-tag { font-size: 0.7rem; padding: 0.2rem 0.5rem; }
+
+  /* Filter sidebar drawer */
+  .filter-sidebar { width: 260px; padding: 4.5rem 1.25rem 2rem; }
+  .filter-chip { font-size: 0.75rem; padding: 0.28rem 0.7rem; }
+
+  /* No results */
+  .no-results { padding: 2.5rem 0.75rem; gap: 0.75rem; }
+  .no-results-icon { font-size: 2.5rem; }
+}
+
+/* ── Mini Phone / iPhone SE (375px) ── */
+@media (max-width: 375px) {
+  .shop-page { padding-top: 58px; }
+  .shop-title { font-size: 1.35rem; }
+  .shop-subtitle { font-size: 0.78rem; }
+  .shop-header { padding: 1rem 0 0.75rem; }
+
+  /* Toolbar: wrap filter toggle below search */
+  .toolbar-left { flex-wrap: wrap; gap: 0.35rem; }
+  .filter-toggle-btn { font-size: 0.74rem; padding: 0.4rem 0.65rem; }
+
+  /* Products */
+  .products-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+  .flip-card { height: 290px; }
+
+  /* Filter Sidebar */
+  .filter-sidebar { width: 240px; padding: 4.5rem 1rem 1.5rem; }
+  .filter-chip { font-size: 0.72rem; padding: 0.25rem 0.6rem; }
+  .filter-group-title { font-size: 0.72rem; }
+  .filter-header h3 { font-size: 0.92rem; }
+}

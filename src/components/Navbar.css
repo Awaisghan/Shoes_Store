@@ -1,0 +1,292 @@
+/* ===== NAVBAR — Silver Glass Style (matches reference image) ===== */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  padding: 0.85rem 0;
+  transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: var(--navbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  padding: 0.6rem 0;
+}
+
+.navbar-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* ── Logo (Left) ── */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-secondary);
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  flex-shrink: 0;
+}
+
+.logo-icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, #ff9a4a, #ff6b00);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+}
+
+.logo-text { color: var(--text-primary); font-weight: 800; }
+.logo-accent { color: var(--accent); }
+
+/* ── Left Group: HOME + Search ── */
+.navbar-left-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-left: 1.5rem;
+}
+
+.nav-home-link {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.nav-home-link:hover {
+  background: var(--glass-bg-strong);
+  color: var(--text-primary);
+}
+
+.navbar-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--glass-bg-strong);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 50px;
+  padding: 0.35rem 0.75rem 0.35rem 0.6rem;
+  transition: all 0.3s;
+}
+
+.navbar-search-bar:focus-within {
+  border-color: rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.3);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.15);
+}
+
+.navbar-search-bar input {
+  background: none;
+  border: none;
+  outline: none;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+  width: 240px;
+  font-family: var(--font-primary);
+  transition: width 0.3s ease;
+}
+
+.navbar-search-bar:focus-within input {
+  width: 280px;
+}
+
+.navbar-search-bar input::placeholder { color: var(--text-muted); font-size: 0.8rem; }
+
+.search-btn-icon {
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 0.1rem;
+}
+
+.search-btn-icon:hover { color: var(--text-primary); }
+
+/* ── Right Nav Links ── */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 0;
+  align-items: center;
+  margin-left: auto;
+}
+
+.nav-link {
+  position: relative;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+
+.nav-link:hover { color: var(--text-primary); }
+
+.nav-link.active-link { color: var(--text-primary); }
+
+.nav-link-underline {
+  position: absolute;
+  bottom: 0;
+  left: 0.9rem;
+  right: 0.9rem;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.nav-link:hover .nav-link-underline,
+.nav-link.active-link .nav-link-underline {
+  transform: scaleX(1);
+}
+
+/* ── Nav Actions (Right Icons) ── */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-left: 1rem;
+}
+
+.nav-icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.3s ease;
+  position: relative;
+  background: transparent;
+}
+
+.nav-icon-btn:hover {
+  color: var(--text-primary);
+  background: var(--glass-bg-strong);
+}
+
+.icon-badge-wrapper { position: relative; }
+
+.icon-badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 17px;
+  height: 17px;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 0.6rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+}
+
+.cart-badge { background: #ef4444; }
+
+/* Theme btn */
+.theme-btn { color: var(--text-secondary); }
+
+/* ── Mobile Menu Toggle ── */
+.menu-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+}
+
+/* ── Mobile Menu ── */
+.mobile-menu {
+  overflow: hidden;
+  border-top: 1px solid var(--glass-border);
+  background: var(--navbar-bg);
+  backdrop-filter: blur(30px);
+}
+
+.mobile-nav-links {
+  list-style: none;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 0.7rem 1rem;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.mobile-nav-link:hover {
+  color: var(--text-primary);
+  background: var(--glass-bg-strong);
+}
+
+.mobile-search {
+  padding: 0 1.5rem 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 1100px) {
+  .nav-link { padding: 0.4rem 0.6rem; font-size: 0.75rem; }
+  .navbar-left-group { margin-left: 0.75rem; }
+}
+
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .navbar-left-group { display: none; }
+  .menu-toggle { display: flex; }
+}
+
+@media (max-width: 480px) {
+  .navbar-container { padding: 0 1rem; }
+  .nav-actions { gap: 0.1rem; }
+  .nav-icon-btn { width: 34px; height: 34px; }
+}

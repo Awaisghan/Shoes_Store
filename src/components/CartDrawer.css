@@ -1,0 +1,294 @@
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 420px;
+  background: var(--bg-secondary);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+  border-left: 1px solid var(--border-color);
+}
+
+/* Header */
+.drawer-header {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.drawer-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.drawer-count {
+  background: var(--accent);
+  color: #fff;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.drawer-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--accent-light);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.drawer-close:hover { background: var(--accent); color: #fff; }
+
+/* Body */
+.drawer-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.drawer-body::-webkit-scrollbar { width: 4px; }
+.drawer-body::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+
+/* Empty State */
+.drawer-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 1rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.empty-icon { font-size: 3.5rem; }
+
+.drawer-empty h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.drawer-empty p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* Cart Items */
+.cart-items-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cart-item {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  align-items: flex-start;
+  transition: box-shadow 0.2s;
+}
+
+.cart-item:hover { box-shadow: var(--shadow-md); }
+
+.cart-item-img {
+  width: 72px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.cart-item-info { flex: 1; min-width: 0; }
+
+.cart-item-brand {
+  font-size: 0.68rem;
+  color: var(--accent);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.cart-item-name {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.cart-item-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+}
+
+.color-dot-sm {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+}
+
+.cart-item-price {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--accent);
+  margin-top: 4px;
+}
+
+.cart-item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.cart-remove {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(239,68,68,0.1);
+  color: #EF4444;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.cart-remove:hover { background: #EF4444; color: #fff; }
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.qty-control button {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.qty-control button:hover { background: var(--accent-light); color: var(--accent); }
+
+.qty-control span {
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-width: 20px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+/* Footer */
+.drawer-footer {
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cart-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.cart-total-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.cart-shipping {
+  font-size: 0.8rem;
+  color: var(--neon-green);
+  text-align: center;
+  font-weight: 500;
+}
+
+.checkout-btn {
+  width: 100%;
+  justify-content: center;
+  padding: 0.9rem;
+  font-size: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .cart-drawer { width: 380px; }
+}
+
+@media (max-width: 480px) {
+  .cart-drawer { width: 100vw; }
+  .drawer-header { padding: 1rem; }
+  .drawer-title { font-size: 1rem; }
+  .drawer-close { width: 32px; height: 32px; border-radius: 8px; }
+  
+  .drawer-body { padding: 0.75rem; }
+  .cart-item { padding: 0.6rem; gap: 0.6rem; border-radius: 12px; }
+  .cart-item-img { width: 64px; height: 54px; border-radius: 8px; }
+  .cart-item-name { font-size: 0.8rem; }
+  .cart-item-price { font-size: 0.88rem; }
+  .cart-item-meta { font-size: 0.7rem; margin-top: 2px; }
+  
+  .qty-control button { width: 24px; height: 24px; }
+  .qty-control span { font-size: 0.75rem; min-width: 16px; }
+  .cart-remove { width: 26px; height: 26px; border-radius: 6px; }
+
+  .drawer-footer { padding: 1rem; gap: 0.6rem; }
+  .cart-total-price { font-size: 1.15rem; }
+  .checkout-btn { padding: 0.75rem; font-size: 0.92rem; }
+}
+
+@media (max-width: 375px) {
+  .drawer-header { padding: 0.75rem 1rem; }
+  .drawer-body { padding: 0.5rem; }
+  .cart-items-list { gap: 0.5rem; }
+  .cart-item { padding: 0.5rem; gap: 0.5rem; }
+  .cart-item-img { width: 56px; height: 48px; }
+  .cart-item-name { font-size: 0.76rem; }
+  .cart-item-price { font-size: 0.82rem; }
+  .cart-item-meta { font-size: 0.65rem; }
+  .qty-control button { width: 22px; height: 22px; }
+  .qty-control span { font-size: 0.7rem; }
+}
+

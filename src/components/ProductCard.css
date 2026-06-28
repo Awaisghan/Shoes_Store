@@ -1,0 +1,295 @@
+/* ── PRODUCT CARD FRONT ── */
+.product-card-front {
+  background: rgba(35, 43, 60, 0.85);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.25);
+  transition: transform 0.2s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+
+.product-card-front:hover {
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,154,74,0.4);
+  border-color: rgba(255,154,74,0.35);
+}
+
+/* ── Badges ── */
+.card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  z-index: 3;
+}
+
+.badge-low { background: #F59E0B; color: #fff; }
+
+/* ── Wishlist btn ── */
+.wishlist-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.7);
+  z-index: 3;
+  transition: all 0.3s ease;
+}
+
+.wishlist-btn.wished {
+  color: #EF4444;
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.wishlist-btn:hover { color: #EF4444; background: rgba(239,68,68,0.1); }
+
+/* ── Card Image ── */
+.card-image-link { display: block; }
+
+.card-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+  /* Official Nike product shot studio background */
+  background: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+}
+
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-image-wrapper:hover .card-image {
+  transform: scale(1.08) translateY(-4px);
+}
+
+.card-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 122, 24, 0.75);
+  backdrop-filter: blur(3px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: 20px 20px 0 0;
+}
+
+.card-image-wrapper:hover .card-image-overlay { opacity: 1; }
+
+/* ── Card Info ── */
+.card-info {
+  padding: 1rem 1.25rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  flex: 1;
+}
+
+.card-brand {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #ff9a4a;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.card-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  line-height: 1.3;
+  transition: color 0.2s;
+}
+
+.card-name:hover { color: #ff9a4a; }
+
+.card-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.card-reviews {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.4);
+}
+
+.card-price-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.card-price {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #ff9a4a;
+}
+
+.card-original-price {
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.35);
+  text-decoration: line-through;
+}
+
+.card-colors {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-top: 0.25rem;
+}
+
+.color-dot {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.color-dot:hover { transform: scale(1.3); }
+
+/* ── FLIP CARD BACK ── */
+.flip-card-back {
+  background: linear-gradient(135deg, #ff9a4a, #ff6b00, #e65100);
+}
+
+.flip-back-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.flip-back-image {
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.flip-back-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #fff;
+  text-align: center;
+}
+
+.flip-back-desc {
+  font-size: 0.78rem;
+  color: rgba(255,255,255,0.8);
+  text-align: center;
+  line-height: 1.4;
+}
+
+.flip-back-price {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #fff;
+}
+
+.flip-back-sizes {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.flip-size-chip {
+  padding: 0.2rem 0.6rem;
+  background: rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.flip-back-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.flip-add-btn {
+  width: 100%;
+  padding: 0.65rem;
+  background: #fff;
+  color: #ff6b00;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: all 0.2s;
+}
+
+.flip-add-btn:hover { background: rgba(255,255,255,0.9); }
+
+.btn-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.flip-view-btn {
+  width: 100%;
+  padding: 0.55rem;
+  border: 2px solid rgba(255,255,255,0.6);
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #fff;
+  text-align: center;
+  transition: all 0.2s;
+  display: block;
+}
+
+.flip-view-btn:hover { background: rgba(255,255,255,0.15); }
+
+@media (max-width: 480px) {
+  .flip-card { height: 360px; }
+  .card-info { padding: 0.75rem 1rem 1rem; }
+  .card-name { font-size: 0.9rem; }
+  .card-image-wrapper { height: 190px; }
+}
